@@ -100,8 +100,9 @@ figure, p, h1, h2, h3 { margin: 0; }
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-areas: "title portrait" "bio portrait";
   align-items: center;
-  gap: var(--media-gap);
+  column-gap: var(--media-gap);
   overflow: hidden;
 }
 
@@ -111,11 +112,13 @@ figure, p, h1, h2, h3 { margin: 0; }
 }
 
 .intro-copy {
-  padding-block: clamp(2.5rem, 5.5vw, 5rem);
+  grid-area: bio;
+  padding-block: 0 clamp(2.5rem, 4vw, 4rem);
   text-align: left;
 }
 
 .intro-portrait {
+  grid-area: portrait;
   align-self: stretch;
   position: relative;
   margin-inline: -1.5rem 0;
@@ -142,7 +145,14 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(2.25rem, 4.5vw, 4.5rem); text-wrap: initial; }
+h1 {
+  grid-area: title;
+  padding-top: clamp(2.25rem, 4vw, 4rem);
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 0.99;
+  text-wrap: initial;
+}
+h1 span { display: block; }
 
 .intro-copy p {
   max-width: 47rem;
@@ -152,7 +162,7 @@ h1 { font-size: clamp(2.25rem, 4.5vw, 4.5rem); text-wrap: initial; }
   line-height: 1.55;
 }
 
-.intro-copy h1 + p { margin-top: 1.25rem; }
+.intro-copy p:first-child { margin-top: 1.5rem; }
 
 .section {
   border-top: 1px solid var(--line);
@@ -298,7 +308,7 @@ figcaption {
   gap: clamp(2rem, 5vw, 3rem) var(--media-gap);
 }
 
-.project h3 { margin-bottom: 0.55rem; }
+.project h3 { margin-top: 0.55rem; }
 
 .process {
   border-bottom: 1px solid var(--line);
@@ -350,7 +360,7 @@ figcaption {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--media-gap);
 }
 
@@ -456,15 +466,15 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-close:hover { border-color: var(--accent); }
 
 @media (max-width: 48rem) {
-  .intro { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .intro-copy { padding-block: 2.5rem; }
-  .intro:has(.intro-portrait) .intro-copy { padding-bottom: 1.5rem; }
-  .intro-portrait {
-    width: min(100%, 30rem);
-    aspect-ratio: 1.22;
-    margin: 0 0 0 auto;
-    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 67%, transparent 100%);
+  .intro {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-areas: "title portrait" "bio bio";
+    column-gap: 0;
   }
+  h1 { padding-block: 1rem; font-size: clamp(1.9rem, 6.2vw, 3.65rem); }
+  .intro-copy { padding-bottom: 2.25rem; }
+  .intro-copy p:first-child { margin-top: 0.75rem; }
+  .intro-portrait { aspect-ratio: 0.84; margin: 0; }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .vertical-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
