@@ -13,10 +13,9 @@
 </head>
 <body>
   <header class="frame site-header">
+    <img class="brand" src="brand/logo.svg" width="1080" height="558" alt="Логотип Александра Дереки">
     <nav aria-label="Разделы портфолио">
-      <a href="#about">Обо мне</a>
       <a href="#vertical">Видео</a>
-      <a href="#projects">Проекты</a>
       <a href="#neurophoto">Нейрофото</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -24,11 +23,13 @@
 
   <main class="frame">
     <section class="intro" id="about" aria-labelledby="intro-title">
-      <img class="brand" src="brand/logo.svg" width="1080" height="558" alt="Логотип Александра Дереки">
       <div class="intro-copy">
         <h1 id="intro-title">Привет, я Александр.</h1>
         <p>Сейчас я специализируюсь на создании визуального контента с помощью генеративного искусственного интеллекта. При этом мой профессиональный путь начался задолго до AI: 11 лет в художественной школе, 6+ лет в графическом дизайне, опыт работы старшим дизайнером проектов, а также большой опыт в моушн-дизайне и монтаже.</p>
         <p>Этот бэкграунд сформировал насмотренность и навыки, которые позволяют мне использовать AI не просто для создания красивых генераций, а для разработки полноценного, цельного визуального продукта.</p>
+      </div>
+      <div class="intro-portrait">
+        <img src="assets/portrait.webp" width="1280" height="1280" alt="Портрет Александра Дереки" fetchpriority="high">
       </div>
     </section>
 
@@ -116,9 +117,9 @@
         <article class="project">
           <h3>Чернорудск 12</h3>
           <div class="player">
-            <a class="player-trigger" href="https://rutube.ru/video/private/d0fdf425ed2cd6ee1d690e15adb3397c/?p=0hYf3C2JReZO7hkBEVa2KA" data-player="rutube" aria-label="Смотреть «Чернорудск 12»">
+            <button class="player-trigger" type="button" data-rutube="https://rutube.ru/video/private/d0fdf425ed2cd6ee1d690e15adb3397c/?p=0hYf3C2JReZO7hkBEVa2KA" aria-label="Смотреть «Чернорудск 12»">
               <span class="play-icon" aria-hidden="true"></span>
-            </a>
+            </button>
           </div>
           <details class="process">
             <summary><span class="process-show">Показать процесс</span><span class="process-hide">Скрыть процесс</span></summary>
@@ -126,9 +127,9 @@
               <p>Сначала я собрал и заанимировал 3D-блокинг всего видео в Blender. На этом этапе я выстроил композицию кадров, движения камеры и объектов. Затем использовал эти болванки как основу для генерации всех кадров в Seedance 2.5.</p>
               <figure>
                 <div class="player">
-                  <a class="player-trigger" href="https://rutube.ru/video/private/ea231a7ecb0ae66aa38a5b5ea14ad8ad/?p=kE4BzE5VifLlpmBqovN_xQ" data-player="rutube" aria-label="Смотреть «3д блокинг»">
+                  <button class="player-trigger" type="button" data-rutube="https://rutube.ru/video/private/ea231a7ecb0ae66aa38a5b5ea14ad8ad/?p=kE4BzE5VifLlpmBqovN_xQ" aria-label="Смотреть «3д блокинг»">
                     <span class="play-icon" aria-hidden="true"></span>
-                  </a>
+                  </button>
                 </div>
                 <figcaption>3д блокинг</figcaption>
               </figure>
@@ -139,9 +140,9 @@
         <article class="project">
           <h3>Майнкрафт фильм</h3>
           <div class="player">
-            <a class="player-trigger" href="https://rutube.ru/video/private/69f93b406a6aa1c89cfa78e4903992f8/?p=zE6DE7T-C-hZytDmrGCF6g" data-player="rutube" aria-label="Смотреть «Майнкрафт фильм»">
+            <button class="player-trigger" type="button" data-rutube="https://rutube.ru/video/private/69f93b406a6aa1c89cfa78e4903992f8/?p=zE6DE7T-C-hZytDmrGCF6g" aria-label="Смотреть «Майнкрафт фильм»">
               <span class="play-icon" aria-hidden="true"></span>
-            </a>
+            </button>
           </div>
           <details class="process">
             <summary><span class="process-show">Показать процесс</span><span class="process-hide">Скрыть процесс</span></summary>
